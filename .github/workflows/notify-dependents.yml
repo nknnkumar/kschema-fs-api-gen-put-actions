@@ -1,0 +1,19 @@
+name: Notify Dependents
+
+on:
+  workflow_dispatch:
+
+jobs:
+  notify-dependents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for NPM registry replication
+        run: sleep 15
+
+      - name: Notify vs-code-ext-express-api-gen-put-actions
+        run: |
+          curl -i -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.REPO_DISPATCH_TOKEN || secrets.PAT_TOKEN }}" \
+            https://api.github.com/repos/keshavsoft/vs-code-ext-express-api-gen-put-actions/dispatches \
+            -d '{"event_type":"dependency-updated"}'
